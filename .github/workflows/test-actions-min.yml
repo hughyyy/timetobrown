@@ -1,0 +1,11 @@
+name: test-actions-min
+on:
+  push:
+  pull_request:
+    types: [opened, synchronize]
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
