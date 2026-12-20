@@ -133,10 +133,12 @@ count twice, and plays from before starts were recorded count on both sides), a 
 heatmap, how long visits are, first songs and song-to-song moves, how new songs pick up plays, and a
 semi-live log of the last 50 plays with a clock that counts up in the browser.
 
+Every date and time on the page is Melbourne time (AEDT/AEST), whatever the viewer's clock says. Days are Melbourne calendar days; `ttb_counts.py` buckets listeners by them, so the first run after this change recounts the log once.
+
 It reads `/api/stats.json` and `/api/recent.json`, which `ttb_counts.py aggregate` writes next to
 `plays.json`: the figures are rebuilt at most every five minutes, the live log every minute, and nginx
 serves both as plain files with a short cache — no request recalculates anything. Plays only;
-downloads are never published. The page isn't linked from the main page; the server routes `/stats`
+downloads are never published. A Stats button in the main page header links to it; the server routes `/stats`
 and both APIs (slopfactory nginx, see `docs/HOSTING.md` §7).
 
 ## Preview locally
