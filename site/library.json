@@ -17,7 +17,8 @@
       "id": "ttb-charlie",
       "title": "TTB Charlie",
       "songs": [
-        "logged-off"
+        "logged-off",
+        "depwesso"
       ]
     }
   ],
@@ -319,6 +320,21 @@
       "cover": "media/logged-off/cover.jpg",
       "thumb": "media/logged-off/thumb.jpg",
       "lyrics": "media/logged-off/lyrics.md",
+      "sync": null
+    },
+    {
+      "id": "depwesso",
+      "title": "Depwesso",
+      "artist": "charlie",
+      "subtitle": "",
+      "release": "TTB Charlie",
+      "visibility": "public",
+      "added": "2026-12-20T01:49:45Z",
+      "duration": 272.83,
+      "audio": "media/depwesso/depwesso.mp3",
+      "cover": "media/depwesso/cover.jpg",
+      "thumb": "media/depwesso/thumb.jpg",
+      "lyrics": "media/depwesso/lyrics.md",
       "sync": null
     }
   ]
