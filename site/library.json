@@ -336,6 +336,21 @@
       "thumb": "media/depwesso/thumb.jpg",
       "lyrics": "media/depwesso/lyrics.md",
       "sync": null
+    },
+    {
+      "id": "dick-steins",
+      "title": "Dick Steins",
+      "artist": "jacob",
+      "subtitle": "featuring the crew",
+      "release": "TTB Jacob",
+      "visibility": "public",
+      "added": "2026-12-28T03:41:29Z",
+      "duration": 192.38,
+      "audio": "media/dick-steins/dick-steins.mp3",
+      "cover": "media/dick-steins/cover.jpg",
+      "thumb": "media/dick-steins/thumb.jpg",
+      "lyrics": "media/dick-steins/lyrics.md",
+      "sync": "media/dick-steins/lyrics.sync.json"
     }
   ]
 }
