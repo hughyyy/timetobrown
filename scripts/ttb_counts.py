@@ -88,11 +88,16 @@ def _load_state(path: Path) -> dict:
     try:
         state = json.loads(path.read_text(encoding="utf-8"))
         if state.get("version") == 1:
-            if any(k not in state for k in ("hourly", "since", "recent", "tz")):
+            if any(k not in state for k in ("hourly", "since", "recent", "tz", "sessSince")):
                 # Written before history existed: recount the whole log to build it.
                 state["log"] = {"inode": None, "offset": 0}
                 state["plays"], state["downloads"], state["verified"], state["starts"] = {}, {}, {}, []
                 state.update(_history())
+            if not state.get("sessSince"):
+                # The Set-Cookie header was clearing the session cookie on every second
+                # beacon, so every visit was recorded as a string of one-play sessions.
+                # Those rows cannot be repaired; session statistics start from now.
+                state["sessSince"] = time.time()
             # Sessions used to be keyed by cookie alone. Re-key them to their first day so a
             # returning browser is counted once per day from here on, not twice.
             if state.get("sess"):
@@ -103,8 +108,10 @@ def _load_state(path: Path) -> dict:
             return state
     except (OSError, ValueError):
         pass
-    return {"version": 1, "log": {"inode": None, "offset": 0},
-            "plays": {}, "downloads": {}, "verified": {}, "starts": [], **_history()}
+    state = {"version": 1, "log": {"inode": None, "offset": 0},
+             "plays": {}, "downloads": {}, "verified": {}, "starts": [], **_history()}
+    state["sessSince"] = time.time()
+    return state
 
 
 def _history() -> dict:
@@ -114,10 +121,11 @@ def _history() -> dict:
     # nothing recorded a start, so they cannot be rated and are excluded; playsSince holds
     # the per-song plays at or after it (a play already means 30 seconds were reached).
     # recent: the last plays, [[epoch, song], ...] oldest first, for the live log;
-    # statsAt: epoch seconds when stats.json was last written (STATS_EVERY gate).
+    # statsAt: epoch seconds when stats.json was last written (STATS_EVERY gate);
+    # sessSince: epoch seconds where session statistics begin (earlier cookie-clearing bug).
     return {"hourly": {}, "begun": {}, "sess": {}, "trans": {},
             "since": None, "playsSince": {}, "recent": [], "statsAt": 0,
-            "tz": "Australia/Melbourne"}  # day numbers are Melbourne dates; no tz = recount
+            "sessSince": None, "tz": "Australia/Melbourne"}  # day numbers are Melbourne dates
 
 
 def _library_ids(path: Path | None) -> list[str] | None:
@@ -136,6 +144,8 @@ def _history_play(state: dict, ts: float, song: str, sess: str | None) -> None:
     h[hour] = h.get(hour, 0) + 1
     if not sess:
         return
+    if ts < (state.get("sessSince") or 0):
+        return            # sessions before the cookie fix are not recorded (see _load_state)
     # A listener is one browser on one Melbourne day, so the session key carries the day: a browser
     # that comes back tomorrow starts a new visit instead of extending yesterday's.
     day = melbourne_day(ts)
@@ -173,7 +183,8 @@ def _stats(state: dict, ids: list[str] | None, generated: int) -> dict:
             "listenersByDay": days, "sessionSizes": sizes, "firstSong": first,
             "sessionPlays": session_plays, "transitions": trans[:40],
             "since": int(state["since"] * 1000) if state.get("since") else None,
-            "playsSince": {i: n for i, n in state.get("playsSince", {}).items() if keep(i)}}
+            "playsSince": {i: n for i, n in state.get("playsSince", {}).items() if keep(i)},
+            "sessSince": int(state["sessSince"] * 1000) if state.get("sessSince") else None}
 
 
 def aggregate(log: Path, state_path: Path, public: Path, library: Path | None) -> dict:
@@ -197,7 +208,9 @@ def aggregate(log: Path, state_path: Path, public: Path, library: Path | None) -
                     pos["inode"], pos["offset"] = st.st_ino, 0
                     state["plays"], state["downloads"] = {}, {}
                     state["verified"], state["starts"] = {}, []
+                    sess_since = state.get("sessSince")
                     state.update(_history())
+                    state["sessSince"] = sess_since or time.time()
                 fh.seek(pos["offset"])
                 chunk = fh.read(st.st_size - pos["offset"])
                 end = chunk.rfind(b"\n") + 1                    # only complete lines
@@ -207,6 +220,7 @@ def aggregate(log: Path, state_path: Path, public: Path, library: Path | None) -
                 state.setdefault("playsSince", {})
                 state.setdefault("recent", [])
                 state.setdefault("statsAt", 0)
+                state.setdefault("sessSince", None)
                 starts = state["starts"]
                 last_ts = 0.0
                 for raw in chunk[:end].decode("utf-8", "replace").splitlines():

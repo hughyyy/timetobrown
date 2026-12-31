@@ -230,6 +230,13 @@ day. `sessionPlays` is the play total those visits account for — smaller than 
 the log predates session ids — and it is what the page divides by for plays per listener. Downloads
 are never published.
 
+Session statistics (listeners, session sizes, first songs, transitions) begin at `sessSince`, and
+`stats.json` publishes it so the page can say so. Before 2026-12-31 the `Set-Cookie` header was sent
+with an empty value on every beacon that carried a cookie, which cleared it; each visit was recorded as
+a run of one-play sessions and those rows cannot be reconstructed, so they are left out. The nginx
+value is mapped (`$ttb_set_cookie`) because a literal `add_header` with an empty variable still sends
+the header: only a whole empty value is omitted.
+
 `since` is the first play-start ever logged and `playsSince` counts, per song, the plays at or after
 it. The full-listen rate is `plays / (begun + (plays - playsSince))`: a play from before `since` has no
 recorded start, so it is counted once as an announced listen and once as a full listen; skips stay in

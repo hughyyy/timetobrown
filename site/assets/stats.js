@@ -82,6 +82,7 @@
     const tracked = begun + Math.max(0, total - inWindow);
     const kept = tracked ? Math.min(1, total / tracked) : null;
     const sinceLabel = stats.since ? new Date(stats.since).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: TZ }) : "";
+    const sessSinceLabel = stats.sessSince ? new Date(stats.sessSince).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: TZ }) : "";
     // Plays the sessions account for: most of the log predates session ids, so this is
     // what an average visit really is.
     const inSessions = Number(stats.sessionPlays || 0) || total;
@@ -105,7 +106,7 @@
           <div class="seg" id="range" role="group" aria-label="Time range"></div>
         </div>
         <div class="plot" id="hero-plot"></div>
-        <p class="note">A listener is one browser in one day. A play is 30 seconds of listening, or half the song if it's shorter. All times are Melbourne time.${sinceLabel ? ` The full-listen rate divides every play by the listens that announced themselves: skips lower it, and plays from before ${sinceLabel} — when nothing recorded a start — count as listens that were fully played.` : ""}</p>
+        <p class="note">A listener is one browser in one day${sessSinceLabel ? `, counted from ${sessSinceLabel}` : ""}. A play is 30 seconds of listening, or half the song if it's shorter. All times are Melbourne time.${sinceLabel ? ` The full-listen rate divides every play by the listens that announced themselves: skips lower it, and plays from before ${sinceLabel} — when nothing recorded a start — count as listens that were fully played.` : ""}</p>
       </section>
 
       <section aria-labelledby="h-songs">
