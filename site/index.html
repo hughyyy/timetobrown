@@ -52,6 +52,13 @@
     <div class="stage">
       <div class="art"><img id="p-art" alt=""></div>
       <div class="lyrics" id="lyrics" tabindex="0" aria-label="Lyrics"></div>
+      <aside class="queue" id="queue" hidden aria-label="Queue">
+        <div class="q-head">
+          <span class="q-title">Queue</span>
+          <button class="icon-btn" id="q-close" type="button" aria-label="Close queue" data-icon="close"></button>
+        </div>
+        <div class="q-scroll" id="q-scroll"></div>
+      </aside>
     </div>
 
     <div class="dock">
@@ -63,6 +70,7 @@
       <div class="controls">
         <div class="side side-l">
           <button class="icon-btn toggle" id="shuffle" type="button" aria-label="Shuffle" aria-pressed="false" data-icon="shuffle"></button>
+          <button class="icon-btn toggle" id="p-queue" type="button" aria-label="Queue" aria-pressed="false" data-icon="queue"></button>
         </div>
         <div class="transport">
           <button class="icon-btn" id="prev" type="button" aria-label="Previous track" data-icon="prev"></button>

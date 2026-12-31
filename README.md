@@ -170,6 +170,12 @@ scripts/ttb_counts.py report --state .dev-data/state.json --library site/library
   the next track is always the one below the current one, never the order songs were added in.
 - **Shuffle** picks one random order when it's switched on, and loop-all replays that same order
   every round. Every song is played once per round, so none is favoured.
+- **Queue panel:** the list button beside shuffle opens a side panel showing **Played** (this
+  session's history), **Now playing** and **Up next**, centring the current song when it opens or the
+  song changes. Upcoming rows can be dragged to reorder what plays next (the ⋮⋮ grip on touch); on
+  narrow screens the panel overlays the stage. The panel always follows the real queue: shuffle,
+  Favourites and unlocking `/full` rebuild Up next, and clicking a row plays it. Esc closes the panel
+  before the player.
 - **Easter egg:** toggling shuffle 10 times during one song switches to `/full` in place, without
   reloading the page or stopping the music. The bonus tracks appear in the list and a
   "bonus tracks unlocked" notice shows briefly. Once unlocked, `/full` stays on for that visit.
@@ -179,7 +185,7 @@ scripts/ttb_counts.py report --state .dev-data/state.json --library site/library
 - **New songs:** a song added in the last 72 hours sits in a "New" group at the top, newest first, and
   still appears in its normal release group below (and on `/full` with the bonus tracks). The window
   runs from `added` in `library.json`; nothing about it is per browser.
-- Keyboard: **Space** plays/pauses, **←/→** skip 10s, **Esc** closes the player.
+- Keyboard: **Space** plays/pauses, **←/→** skip 10s, **Esc** closes the queue or the player.
 - **Lyrics:** a sync file may bracket the song with an intro entry (`line: -1`, nothing lit) and an
   outro entry (`line: N`, clears the last line). Without a sync file, the lyrics stay at the top for the first 5% of the song,
   scroll evenly through the middle 90%, and reach the end with 5% to go, to allow for an intro
