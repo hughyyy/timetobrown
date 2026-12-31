@@ -30,6 +30,15 @@ Merging a PR is shipping it.
 5. **Say what you ran.** The PR body names the commands and what came back. A change that
    cannot name a test is not ready for review.
 
+## Lyric sync
+
+A song with lyrics but no `sync` field can be timed from the audio with the STT tool —
+`scripts/sync_lyrics.py`, documented in `docs/LYRICS.md` ("Timing from the audio (tool)")
+and in the `ttb-lyric-sync` skill. It needs its own venv (faster-whisper; see the doc). Read
+its report: every **interpolated** line is a guess — fix those in `/?sync#<id>` (or list them
+in the PR body for the owner to check) and play one synced song in the preview to confirm the
+highlight follows the vocal.
+
 ## Deploy boundaries
 
 - `site/` (HTML, JS, CSS, library, media) ships from `main` via the host pull.

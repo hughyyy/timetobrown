@@ -170,7 +170,7 @@
       "cover": "media/pumped/cover.jpg",
       "thumb": "media/pumped/thumb.jpg",
       "lyrics": "media/pumped/lyrics.md",
-      "sync": null
+      "sync": "media/pumped/lyrics.sync.json"
     },
     {
       "id": "whats-going-on-here",
@@ -185,7 +185,7 @@
       "cover": "media/whats-going-on-here/cover.jpg",
       "thumb": "media/whats-going-on-here/thumb.jpg",
       "lyrics": "media/whats-going-on-here/lyrics.md",
-      "sync": null
+      "sync": "media/whats-going-on-here/lyrics.sync.json"
     },
     {
       "id": "toga-season",
@@ -275,7 +275,7 @@
       "cover": "media/two-of-a-kind/cover.jpg",
       "thumb": "media/two-of-a-kind/thumb.jpg",
       "lyrics": "media/two-of-a-kind/lyrics.md",
-      "sync": null
+      "sync": "media/two-of-a-kind/lyrics.sync.json"
     },
     {
       "id": "cyberpsychosis",
@@ -305,7 +305,7 @@
       "cover": "media/no-condiments/cover.jpg",
       "thumb": "media/no-condiments/thumb.jpg",
       "lyrics": "media/no-condiments/lyrics.md",
-      "sync": null
+      "sync": "media/no-condiments/lyrics.sync.json"
     },
     {
       "id": "logged-off",
@@ -320,7 +320,7 @@
       "cover": "media/logged-off/cover.jpg",
       "thumb": "media/logged-off/thumb.jpg",
       "lyrics": "media/logged-off/lyrics.md",
-      "sync": null
+      "sync": "media/logged-off/lyrics.sync.json"
     },
     {
       "id": "depwesso",
@@ -335,7 +335,7 @@
       "cover": "media/depwesso/cover.jpg",
       "thumb": "media/depwesso/thumb.jpg",
       "lyrics": "media/depwesso/lyrics.md",
-      "sync": null
+      "sync": "media/depwesso/lyrics.sync.json"
     },
     {
       "id": "dick-steins",
